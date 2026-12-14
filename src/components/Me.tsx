@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import type { Progress } from '../lib/types'
-import { UNITS } from '../content'
+import { SUBJECTS } from '../content'
 import { levelOf, streakOf, week } from '../lib/game'
 import { Mochi } from './Mochi'
 
 export function Me({ p, onChange, onReset }: { p: Progress; onChange: (p: Progress) => void; onReset: () => void }) {
   const [confirm, setConfirm] = useState(false)
+  const [sub, setSub] = useState(p.subject ?? 'maths')
+  const UNITS = (SUBJECTS.find((s) => s.id === sub) ?? SUBJECTS[0]).units
   const lvl = levelOf(p.xp)
   const doneIds = Object.keys(p.done)
   const accs = Object.values(p.done)
@@ -61,7 +63,14 @@ export function Me({ p, onChange, onReset }: { p: Progress; onChange: (p: Progre
       </div>
 
       <div className="card bars">
-        <h3>Chapters</h3>
+        <h3 style={{ marginBottom: 10 }}>Chapters</h3>
+        <div className="seg" role="tablist">
+          {SUBJECTS.map((s) => (
+            <button key={s.id} role="tab" aria-selected={sub === s.id} className={sub === s.id ? 'on' : ''} onClick={() => setSub(s.id)}>
+              {s.name}
+            </button>
+          ))}
+        </div>
         {UNITS.map((u) => {
           const mods = u.sections.flatMap((s) => s.modules)
           const n = mods.filter((m) => m.id in p.done).length

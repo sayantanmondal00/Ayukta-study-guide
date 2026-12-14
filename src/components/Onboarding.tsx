@@ -17,7 +17,7 @@ export function Onboarding({ onDone }: { onDone: (name: string, goal: number) =>
       <div className="onb">
         <Mochi mood="cheer" />
         <h1>Hi! I'm Mochi.</h1>
-        <p>I'll walk you through all of Class 9 Maths in tiny lessons, with puzzles, sliders and quick quizzes. Get something wrong and I'll show you exactly where it slipped.</p>
+        <p>I'll walk you through Class 9 Maths, Physics and Computer in tiny lessons, with puzzles, sliders and quick quizzes. Get something wrong and I'll show you exactly where it slipped.</p>
         <input aria-label="Your name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
         <button className="btn" disabled={!name.trim()} onClick={() => setStep(1)}>
           That's me

@@ -1,21 +1,24 @@
 import { useState } from 'react'
 import type { Module, Progress, Unit } from '../lib/types'
-import { UNITS } from '../content'
+import { SUBJECTS } from '../content'
 import { xpToday } from '../lib/game'
 import { Mochi, type Mood } from './Mochi'
 import { Check, Lock, Play, Star, Trophy } from './Icons'
 
 interface Props {
   p: Progress
+  onSubject: (id: string) => void
   onStart: (unitId: string, m: Module) => void
   onTest: (unitId: string) => void
 }
 
 type Pick = { unit: Unit; mod: Module; state: 'done' | 'next' | 'locked' }
 
-export function Home({ p, onStart, onTest }: Props) {
+export function Home({ p, onSubject, onStart, onTest }: Props) {
+  const subject = SUBJECTS.find((s) => s.id === p.subject) ?? SUBJECTS[0]
+  const UNITS = subject.units
   const [pick, setPick] = useState<Pick | null>(null)
-  const [active, setActive] = useState(UNITS[0].id)
+  const [active, setActive] = useState<string | null>(null)
   const today = xpToday(p)
   const pct = Math.min(1, today / p.dailyGoal)
   const first = p.name.split(' ')[0]
@@ -58,9 +61,35 @@ export function Home({ p, onStart, onTest }: Props) {
         </div>
       </div>
 
+      <div className="subjects" role="tablist" aria-label="Subjects">
+        {SUBJECTS.map((s) => {
+          const mods = s.units.flatMap((u) => u.sections.flatMap((x) => x.modules))
+          const n = mods.filter((m) => m.id in p.done).length
+          return (
+            <button
+              key={s.id}
+              role="tab"
+              aria-selected={s.id === subject.id}
+              className={s.id === subject.id ? 'on' : ''}
+              style={{ ['--sc' as string]: s.color }}
+              onClick={() => {
+                onSubject(s.id)
+                setActive(null)
+                window.scrollTo(0, 0)
+              }}
+            >
+              {s.name}
+              <small>
+                {n}/{mods.length} done
+              </small>
+            </button>
+          )
+        })}
+      </div>
+
       <nav className="unitnav" aria-label="Chapters">
         {UNITS.map((u) => (
-          <button key={u.id} className={active === u.id ? 'on' : ''} onClick={() => jump(u.id)}>
+          <button key={u.id} className={(active ?? UNITS[0].id) === u.id ? 'on' : ''} onClick={() => jump(u.id)}>
             {u.n}. {u.title}
           </button>
         ))}
@@ -74,7 +103,7 @@ export function Home({ p, onStart, onTest }: Props) {
         <div className="scrim" onClick={() => setPick(null)}>
           <div className="sheet" role="dialog" aria-label={pick.mod.title} onClick={(e) => e.stopPropagation()}>
             <small className="note">
-              Chapter {pick.unit.n} · {pick.unit.title}
+              {subject.name} · {pick.unit.n}. {pick.unit.title}
             </small>
             <h3>{pick.mod.title}</h3>
             <p>
@@ -117,7 +146,7 @@ function UnitPath({ unit, p, onPick, onTest }: { unit: Unit; p: Progress; onPick
       <div className="banner" style={{ ['--bc' as string]: unit.color, ['--bink' as string]: unit.ink }}>
         <div>
           <small>
-            Chapter {unit.n} · {doneCount}/{all.length} done
+            {unit.id.startsWith('c') ? 'Unit' : 'Chapter'} {unit.n} · {doneCount}/{all.length} done
           </small>
           <h2>{unit.title}</h2>
           <p>{unit.tagline}</p>

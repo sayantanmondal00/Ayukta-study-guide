@@ -8,6 +8,14 @@ export type WidgetId =
   | 'trig'
   | 'coordgrid'
   | 'circlechord'
+  | 'vernier'
+  | 'motiongraph'
+  | 'pressure'
+  | 'buoyancy'
+  | 'mirror'
+  | 'soundband'
+  | 'incdec'
+  | 'looptrace'
 
 /** A teaching card. `body` supports **bold**, ==highlight== and line breaks. */
 export interface Learn {
@@ -15,6 +23,8 @@ export interface Learn {
   title: string
   body: string
   widget?: WidgetId
+  /** Java (or other) code shown in a dark code block. */
+  code?: string
   /** A short real-life example shown in a tinted "irl" box. */
   irl?: string
 }
@@ -26,6 +36,8 @@ interface QBase {
   steps: string[]
   /** Optional little figure, drawn from a small SVG library. */
   figure?: string
+  /** Optional code block shown under the prompt. */
+  code?: string
 }
 
 export interface MCQOption {
@@ -111,4 +123,6 @@ export interface Progress {
   mistakes: Mistake[]
   dailyGoal: number
   onboarded: boolean
+  /** Last subject open on the Learn tab */
+  subject?: string
 }

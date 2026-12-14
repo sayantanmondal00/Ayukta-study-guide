@@ -138,7 +138,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand">Ayu's Maths Club</div>
+        <div className="brand">Ayu's Study Club</div>
         <span className={`chip fire ${playedToday(p) ? '' : 'off'}`} title="Day streak">
           <Flame width={18} height={18} /> {streak}
         </span>
@@ -150,12 +150,13 @@ export default function App() {
         {tab === 'learn' && (
           <Home
             p={p}
+            onSubject={(id) => update({ ...p, subject: id })}
             onStart={(unitId, mod) =>
               start({ mode: 'lesson', title: mod.title, unitId, moduleId: mod.id, steps: mod.steps })
             }
             onTest={(unitId) => {
               const u = UNITS.find((x) => x.id === unitId)!
-              start({ mode: 'test', title: `${u.title} — chapter test`, unitId, steps: unitTest(u) })
+              start({ mode: 'test', title: `${u.title} test`, unitId, steps: unitTest(u) })
             }}
           />
         )}

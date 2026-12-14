@@ -7,14 +7,15 @@ import { Fragment, type ReactNode } from 'react'
  */
 function inline(s: string): ReactNode[] {
   const out: ReactNode[] = []
-  const re = /(\*\*[^*]+\*\*|==[^=]+==)/g
+  const re = /(\*\*[^*\s](?:[^*]*[^*\s])?\*\*|==[^=\s](?:[^=]*[^=\s])?==|`[^`]+`)/g
   let last = 0
   let m: RegExpExecArray | null
   let k = 0
   while ((m = re.exec(s))) {
     if (m.index > last) out.push(s.slice(last, m.index))
     const tok = m[0]
-    if (tok.startsWith('**')) out.push(<strong key={k++}>{tok.slice(2, -2)}</strong>)
+    if (tok.startsWith('`')) out.push(<code key={k++}>{tok.slice(1, -1)}</code>)
+    else if (tok.startsWith('**')) out.push(<strong key={k++}>{tok.slice(2, -2)}</strong>)
     else out.push(<mark key={k++}>{tok.slice(2, -2)}</mark>)
     last = m.index + tok.length
   }

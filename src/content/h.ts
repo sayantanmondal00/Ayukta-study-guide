@@ -1,7 +1,10 @@
 import type { Learn, MCQ, NumQ, TFQ, WidgetId } from '../lib/types'
 
 /** Learn card */
-export const L = (title: string, body: string, o: { widget?: WidgetId; irl?: string } = {}): Learn => ({ kind: 'learn', title, body, ...o })
+export const L = (title: string, body: string, o: { widget?: WidgetId; irl?: string; code?: string } = {}): Learn => ({ kind: 'learn', title, body, ...o })
+
+/** Attach a code block to any question: C(code, M(...)) */
+export const C = <Q extends { code?: string }>(code: string, q: Q): Q => ({ ...q, code })
 
 /** Multiple choice: right answer first (it gets shuffled), then [wrong option, the mistake behind it]. */
 export const M = (id: string, prompt: string, right: string, wrongs: [string, string][], steps: string[], figure?: string): MCQ => ({

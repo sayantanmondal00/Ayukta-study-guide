@@ -333,3 +333,25 @@ input[type='range'] { width: 100%; height: 32px; accent-color: var(--pink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
 .chips button { border: 2px solid var(--line); background: var(--paper); border-radius: 99px; padding: 6px 12px; font-weight: 800; min-height: 40px; }
 .chips button.on { border-color: var(--pink); color: var(--pink); }
+
+/* ---------- code ---------- */
+pre.code {
+  margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; overflow-x: auto;
+  background: #1f0f3d; color: #f7f1ff; border: 2px solid #3a2a5e;
+  font: 600 13px/1.55 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre;
+}
+.rich code, .prompt code, .opt code, .verdict code, .walk code, .why code {
+  font: 700 .9em 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  background: color-mix(in srgb, var(--lilac) 22%, transparent); padding: 1px 5px; border-radius: 6px;
+}
+
+/* ---------- subject switcher ---------- */
+.subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 16px 0; }
+.subjects button {
+  border: 2px solid var(--line); background: var(--paper); border-radius: 16px; min-height: 52px;
+  display: grid; justify-items: center; gap: 2px; padding: 6px 4px; font-weight: 800; font-size: 14px;
+  box-shadow: 0 4px 0 var(--line);
+}
+.subjects button small { font-weight: 700; color: var(--ink2); font-size: 12px; }
+.subjects button.on { border-color: var(--sc); background: color-mix(in srgb, var(--sc) 14%, var(--paper)); box-shadow: 0 4px 0 var(--sc); }
+.subjects button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }

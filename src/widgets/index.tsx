@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import type { WidgetId } from '../lib/types'
+import { Buoyancy, IncDec, LoopTrace, Mirror, MotionGraph, Pressure, SoundBand, Vernier } from './more'
 
 const PINK = '#ff3ea5'
 const LILAC = '#b49cff'
@@ -23,6 +24,22 @@ export function Widget({ id }: { id: WidgetId }) {
       return <CoordGrid />
     case 'circlechord':
       return <CircleChord />
+    case 'vernier':
+      return <Vernier />
+    case 'motiongraph':
+      return <MotionGraph />
+    case 'pressure':
+      return <Pressure />
+    case 'buoyancy':
+      return <Buoyancy />
+    case 'mirror':
+      return <Mirror />
+    case 'soundband':
+      return <SoundBand />
+    case 'incdec':
+      return <IncDec />
+    case 'looptrace':
+      return <LoopTrace />
   }
 }
 

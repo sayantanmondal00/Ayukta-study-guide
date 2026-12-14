@@ -1,6 +1,6 @@
-# Ayu's Maths Club
+# Ayu's Study Club
 
-A Duolingo-style learning app for ICSE Class 9 Maths. It covers all 8 syllabus chapters as 47 bite-sized modules with 82 lesson cards and 179 quiz questions. Every wrong option is tagged with the exact mistake behind it, and every question has a step-by-step walkthrough. The app also has streaks, XP, levels and an "Oops journal" of saved mistakes.
+A Duolingo-style learning app for ICSE Class 9 **Maths, Physics and Computer Applications (Java)**. It covers 26 syllabus chapters as 86 bite-sized modules with 163 lesson cards and 340 quiz questions (Maths 47 modules, Physics 23, Computer 16). Every wrong option is tagged with the exact mistake behind it, and every question has a step-by-step walkthrough. The app also has streaks, XP, levels and an "Oops journal" of saved mistakes.
 
 ## Run it locally
 
@@ -53,23 +53,28 @@ src/
     Me.tsx                level, stats, week strip, daily goal
     Mochi.tsx             the mascot (original SVG)
     Figures.tsx           diagrams shown above questions
-  widgets/index.tsx       interactive explainers (number line, CI growth, tiles,
-                          Pythagoras, trig, coordinate grid, chord)
+  widgets/index.tsx       maths explainers (number line, CI growth, tiles, Pythagoras, trig, grid, chord)
+  widgets/more.tsx        physics + Java explainers (vernier, v–t graph, pressure, buoyancy,
+                          mirror ray diagram, sound band, ++/--, loop tracer)
   content/
     h.ts                  helpers: L (lesson card), M (multiple choice), N (number), T (true/false)
-    u1.ts … u7u8.ts       one file per chapter
+    u1.ts … u7u8.ts       Maths chapters
+    physics1.ts, physics2.ts   Physics chapters (p1–p8)
+    computer1.ts, computer2.ts Computer units (c1–c10)
+    index.ts              SUBJECTS list (add a new subject here)
 scripts/check-content.ts  audits all content (run: npx tsx scripts/check-content.ts)
 ```
 
-## Adding lessons (e.g. Physics or Computer next)
+## Adding lessons or a new subject
 
-Create a `Unit` file like `src/content/u1.ts` and add it to `UNITS` in `src/content/index.ts`. Inside a module:
+Create a `Unit` file like `src/content/u1.ts` and add it to a subject's `units` in `SUBJECTS` (`src/content/index.ts`). Unit, module and question ids must be unique across all subjects (Maths uses u…, Physics p…, Computer c…). Inside a module:
 
 ```ts
 L('Card title', 'Text with **bold**, ==highlight== and\n$ a formula line', { widget: 'trig', irl: 'Real-life example' }),
 M('id1', 'Question?', 'Right answer', [['Wrong answer', 'The mistake that leads here']], ['step 1', 'step 2']),
 N('id2', 'Number question?', 42, 'Generic hint', [[24, 'Mistake behind 24']], ['step 1'], { unit: 'cm' }),
 T('id3', 'Statement.', true, 'Why picking False is wrong', ['step 1']),
+C('int a = 5;', M('id4', 'What does this print?', ...)),   // attach a code block
 ```
 
 Then run `npx tsx scripts/check-content.ts` to catch duplicate ids, missing explanations or a trap that equals the answer.

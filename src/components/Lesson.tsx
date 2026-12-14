@@ -164,6 +164,7 @@ export function Lesson({ session, onQuit, onMistake, onFinish }: Props) {
             </div>
             <h2>{step.title}</h2>
             <Rich text={step.body} />
+            {step.code && <pre className="code">{step.code}</pre>}
             {step.widget && <Widget id={step.widget} />}
             {step.irl && (
               <div className="irl">
@@ -185,6 +186,7 @@ export function Lesson({ session, onQuit, onMistake, onFinish }: Props) {
             <p className="prompt">
               <Inline text={step.prompt} />
             </p>
+            {step.code && <pre className="code">{step.code}</pre>}
             {step.kind === 'mcq' && (
               <div className="opts">
                 {opts.map((o, i) => {

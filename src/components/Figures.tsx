@@ -139,6 +139,23 @@ export function Figure({ id }: { id: string }) {
           {t(112, 80, '5', L, 'end')}
         </Fig>
       )
+    case 'vtgraph':
+      return (
+        <Fig label="Velocity time graph rising from 0 to 20 metres per second in 4 seconds, then flat until 10 seconds">
+          <polygon points="40,150 96,60 180,60 180,150" fill="#1fcf8a33" stroke="none" />
+          <polyline points="40,150 96,60 180,60" stroke={P} strokeWidth="4" />
+          <line x1="40" y1="150" x2="240" y2="150" />
+          <line x1="40" y1="150" x2="40" y2="20" />
+          <line x1="96" y1="60" x2="96" y2="150" strokeDasharray="4 4" strokeWidth="1.5" />
+          <line x1="180" y1="60" x2="180" y2="150" strokeDasharray="4 4" strokeWidth="1.5" />
+          {t(40, 168, '0')}
+          {t(96, 168, '4')}
+          {t(180, 168, '10')}
+          {t(232, 168, 't (s)')}
+          {t(32, 64, '20', 'currentColor', 'end')}
+          {t(58, 18, 'v (m/s)', 'currentColor', 'start')}
+        </Fig>
+      )
     default:
       return null
   }
